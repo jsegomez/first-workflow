@@ -1,0 +1,15 @@
+name: Eventos
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  mostrar-evento:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Me disparó el evento ${{ github.event_name }} en la rama ${{ github.ref_name }}"
